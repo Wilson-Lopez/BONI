@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/Semana14/Semana14.csproj",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "EF: Agregar migración",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["ef", "migrations", "add", "${input:migrationName}"],
+      "options": { "cwd": "${workspaceFolder}/Semana14" },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "EF: Actualizar base de datos",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["ef", "database", "update"],
+      "options": { "cwd": "${workspaceFolder}/Semana14" },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "EF: Listar migraciones",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["ef", "migrations", "list"],
+      "options": { "cwd": "${workspaceFolder}/Semana14" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "migrationName",
+      "type": "promptString",
+      "description": "Nombre de la migración (ej. AddPhoneToCustomer)"
+    }
+  ]
+}

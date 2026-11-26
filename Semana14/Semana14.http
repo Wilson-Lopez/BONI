@@ -1,0 +1,139 @@
+@Semana14_HostAddress = http://localhost:5214
+
+### ===================== PRODUCTS =====================
+
+GET {{Semana14_HostAddress}}/api/Products
+Accept: application/json
+
+###
+
+# Insertar Product
+POST {{Semana14_HostAddress}}/api/Products
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "price": 2500.50
+}
+
+###
+
+# Actualizar Precio al producto
+PUT {{Semana14_HostAddress}}/api/Products/price
+Content-Type: application/json
+
+{
+  "id": 1,
+  "price": 49.90,
+  "lastName": "Torres"
+}
+
+###
+
+# Eliminar Product
+DELETE {{Semana14_HostAddress}}/api/Products
+Content-Type: application/json
+
+{
+  "id": 5
+}
+
+###
+
+# Eliminar Lista de Product
+DELETE {{Semana14_HostAddress}}/api/Products/list
+Content-Type: application/json
+
+{
+  "products": [
+    { "id": 6 },
+    { "id": 7 }
+  ]
+}
+
+### ===================== CUSTOMERS =====================
+
+GET {{Semana14_HostAddress}}/api/Customers
+Accept: application/json
+
+###
+
+# Insertar Customer
+POST {{Semana14_HostAddress}}/api/Customers
+Content-Type: application/json
+
+{
+  "firstName": "Carlos",
+  "lastName": "Mendoza",
+  "documentNumber": "70123456"
+}
+
+###
+
+# Actualizar numeroDocumento al cliente
+PUT {{Semana14_HostAddress}}/api/Customers/document-number
+Content-Type: application/json
+
+{
+  "id": 1,
+  "documentNumber": "20123456789",
+  "email": "ana.torres@empresa.com"
+}
+
+###
+
+# Eliminar Customer (solo si no tiene facturas)
+DELETE {{Semana14_HostAddress}}/api/Customers
+Content-Type: application/json
+
+{
+  "id": 4
+}
+
+### ===================== INVOICES =====================
+
+GET {{Semana14_HostAddress}}/api/Invoices
+Accept: application/json
+
+###
+
+# Insertar Invoice
+POST {{Semana14_HostAddress}}/api/Invoices
+Content-Type: application/json
+
+{
+  "idCustomer": 3,
+  "date": "2026-11-26T10:30:00",
+  "invoiceNumber": "F001-0003",
+  "total": 150.00
+}
+
+###
+
+# Insertar Lista de Factura por cliente
+POST {{Semana14_HostAddress}}/api/Invoices/list
+Content-Type: application/json
+
+{
+  "idCustomer": 2,
+  "invoices": [
+    { "date": "2026-11-26T11:00:00", "invoiceNumber": "F001-0004", "total": 80.00 },
+    { "date": "2026-11-27T09:15:00", "invoiceNumber": "F001-0005", "total": 35.50 }
+  ]
+}
+
+###
+
+# Insertar Factura Detalle (price es opcional: si falta, usa el precio del producto)
+POST {{Semana14_HostAddress}}/api/Invoices/details
+Content-Type: application/json
+
+{
+  "idInvoice": 3,
+  "details": [
+    { "idProduct": 2, "amount": 3 },
+    { "idProduct": 4, "amount": 2, "price": 17.50 }
+  ]
+}
+
+###
