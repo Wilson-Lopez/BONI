@@ -6,9 +6,14 @@ using Semana14.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Busca un SQL Server disponible: el de appsettings.json o uno común en la PC
+// (SQLEXPRESS, instancia por defecto o LocalDB).
+var connectionString = DatabaseSetup.FindConnectionString(
+    builder.Configuration.GetConnectionString("FacturacionConnection")!);
+
 // Contexto de base de datos (SQL Server con autenticación de Windows)
 builder.Services.AddDbContext<FacturacionContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("FacturacionConnection")));
+    options.UseSqlServer(connectionString));
 
 // JSON tolerante: acepta comas sobrantes (por ejemplo, al borrar una línea
 // del ejemplo en Swagger) y comentarios.
@@ -41,6 +46,14 @@ builder.Services.AddOpenApi(options =>
 });
 
 var app = builder.Build();
+
+// Crea la base de datos y aplica las migraciones pendientes al iniciar.
+// Así quien clone el proyecto no necesita ejecutar "dotnet ef database update".
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<FacturacionContext>();
+    context.Database.Migrate();
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
